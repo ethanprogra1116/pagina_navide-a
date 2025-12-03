@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Buzón Navideño - Intercambio de Mensajes</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Raleway:wght@400;500;600&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <div class="aurora"></div>
+        <div class="snow snow--one"></div>
+        <div class="snow snow--two"></div>
+
+        <header class="hero">
+            <div class="hero__content">
+                <p class="eyebrow">Buzón comunitario</p>
+                <h1>Intercambio Navideño de Mensajes</h1>
+                <p class="lead">
+                    Comparte un mensaje lleno de magia y recibirás otro que
+                    alguien dejó antes. Cada texto que envías se guarda en tu
+                    servidor local para alegrar a la siguiente persona. Nadie se
+                    queda sin palabras bonitas.
+                </p>
+                <div class="stats">
+                    <div class="stats__item">
+                        <span class="label">Mensajes guardados</span>
+                        <span class="value" id="poolCounter">–</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero__tree">
+                <div class="tree">
+                    <div class="tree__layer"></div>
+                    <div class="tree__layer"></div>
+                    <div class="tree__layer"></div>
+                    <div class="tree__trunk"></div>
+                    <div class="tree__star">★</div>
+                </div>
+                <p class="tree__note">
+                    Psst... deja tu deseo para descubrir otro.
+                </p>
+            </div>
+        </header>
+
+        <main class="card">
+            <section class="exchange">
+                <form id="messageForm" autocomplete="off">
+                    <label for="messageInput">Tu mensaje navideño</label>
+                    <textarea
+                        id="messageInput"
+                        name="message"
+                        rows="4"
+                        maxlength="280"
+                        placeholder="Ej. Gracias por tu luz, deseo que la paz visite tu hogar esta noche."
+                        required
+                    ></textarea>
+                    <p class="help">
+                        Necesitas enviar tu mensaje para recibir uno al azar del
+                        buzón. Los guardamos de forma segura en tu localhost
+                        para que la cadena continúe.
+                    </p>
+                    <button type="submit" id="sendButton">
+                        Enviar y recibir magia
+                    </button>
+                </form>
+
+                <div class="response" id="responseBox" aria-live="polite">
+                    <p class="eyebrow eyebrow--light">Mensaje para ti</p>
+                    <div class="response__bubble">
+                        <p id="replyMessage">
+                            Ingresa tu mensaje para descubrir uno nuevo ✨
+                        </p>
+                    </div>
+                    <p id="status" class="status"></p>
+                    <div class="response__count">
+                        <span>Pool actual</span>
+                        <strong id="localPoolSize">0</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="history">
+                <div>
+                    <h3>Tus últimos intercambios</h3>
+                    <p>
+                        Los guardamos en este navegador para que recuerdes la
+                        cadena de buenos deseos.
+                    </p>
+                </div>
+                <ul id="historyList" class="history__list"></ul>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>
+                Hecho con chocolate caliente y Node.js · Ejecuta
+                <code>npm start</code> para activar el buzón.
+            </p>
+        </footer>
+
+        <script src="app.js" defer></script>
+    </body>
+</html>

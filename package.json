@@ -1,0 +1,16 @@
+{
+  "name": "holiday-message-exchange",
+  "version": "1.0.0",
+  "description": "Intercambio navideño de mensajes que guarda un pool en localhost.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "navidad",
+    "mensajes",
+    "localhost"
+  ],
+  "author": "",
+  "license": "MIT"
+}
